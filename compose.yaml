@@ -1,0 +1,5 @@
+services:
+  simulacoes:
+    build: .
+    image: problemas-concorrencia:local
+    command: ["all"]
