@@ -136,3 +136,63 @@ Qual parte desse código você gostaria de destrinchar primeiro — como funcion
 | --------- | ---- | ----------- |
 | C++       | Artur Lima Melo<br>Arthur Vinicius Barreto Demetrio<br>Caio Lucas Alves de Oliveira            | [github](https://github.com/ArturLimaMelo/2026-2-Bimestre-1-Atividade-3) |
 | Elixir    | Fábio Hudson Gomes de Souza (composição da equipe a confirmar) | [github](https://github.com/hudy1717/2026-2-Bimestre-2-Avaliacao-2) |
+
+---
+## 4. Implementação em Go
+
+As quatro simulações usam goroutines e canais da biblioteca padrão. O projeto segue a organização `src/go` do trabalho anterior da disciplina e pode ser executado por Docker, sem instalar Go na máquina host.
+
+### Problemas e estratégias de sincronização
+
+| Problema | Solução demonstrada |
+| -------- | ------------------- |
+| Jantar dos filósofos | Um canal por garfo representa a exclusão mútua. Um canal de capacidade `N-1` impede que todos os filósofos segurem um garfo ao mesmo tempo, evitando deadlock. |
+| Produtor e consumidor | Um canal com buffer limitado representa a fila: produtores bloqueiam quando ela enche e consumidores bloqueiam quando ela esvazia. |
+| Leitor e escritor | `sync.RWMutex` permite leitores simultâneos, mas dá acesso exclusivo ao escritor. |
+| Barbeiro dorminhoco | O barbeiro aguarda recebendo de um canal; o canal bufferizado representa as cadeiras. Clientes que chegam quando a espera está cheia vão embora. |
+
+As simulações são finitas para facilitar a observação. O escalonamento concorrente pode variar entre execuções.
+
+### Executar com Docker
+
+Para executar as quatro simulações em sequência:
+
+```sh
+docker compose run --rm simulacoes
+```
+
+Para executar apenas uma:
+
+```sh
+docker compose run --rm simulacoes philosophers
+docker compose run --rm simulacoes producer-consumer
+docker compose run --rm simulacoes readers-writers
+docker compose run --rm simulacoes barber
+```
+
+Também é possível construir a imagem uma vez e usar `docker run`:
+
+```sh
+docker build -t problemas-concorrencia .
+docker run --rm problemas-concorrencia producer-consumer
+```
+
+### Executar e testar sem Docker
+
+Com Go 1.25 ou superior instalado:
+
+```sh
+go run ./src/go
+go run ./src/go philosophers
+go test -race ./...
+```
+
+### Referências
+
+- [Repositório Go da atividade anterior](https://github.com/rioribeiro/2026-2-Bimestre-1-Atividade-3), usado como referência para a organização em `src/go`.
+- [Jantar dos filósofos](https://en.wikipedia.org/wiki/Dining_philosophers_problem): disputa por recursos compartilhados e risco de deadlock.
+- [Produtor e consumidor](https://en.wikipedia.org/wiki/Producer%E2%80%93consumer_problem): sincronização por buffer limitado.
+- [Leitores e escritores](https://en.wikipedia.org/wiki/Readers%E2%80%93writers_problem): leituras concorrentes e escrita exclusiva.
+- [Barbeiro dorminhoco](https://en.wikipedia.org/wiki/Sleeping_barber_problem): cliente acorda o barbeiro, capacidade limitada e recusa quando não há cadeira.
+- [Modelo de memória da linguagem Go](https://go.dev/ref/mem): compartilhamento seguro de dados por canais e primitivas de sincronização.
+- [Documentação de `sync.RWMutex`](https://pkg.go.dev/sync#RWMutex): sincronização de leitores e escritores usada na implementação.
