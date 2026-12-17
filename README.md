@@ -130,14 +130,7 @@ Qual parte desse código você gostaria de destrinchar primeiro — como funcion
 
 
 ---
-## 3. Equipes
 
-| Linguagem | Time | Repositório |
-| --------- | ---- | ----------- |
-| C++       | Artur Lima Melo<br>Arthur Vinicius Barreto Demetrio<br>Caio Lucas Alves de Oliveira            | [github](https://github.com/ArturLimaMelo/2026-2-Bimestre-1-Atividade-3) |
-| Elixir    | Fábio Hudson Gomes de Souza (composição da equipe a confirmar) | [github](https://github.com/hudy1717/2026-2-Bimestre-2-Avaliacao-2) |
-
----
 ## 4. Implementação em Go
 
 As quatro simulações usam goroutines e canais da biblioteca padrão. O projeto segue a organização `src/go` do trabalho anterior da disciplina e pode ser executado por Docker, sem instalar Go na máquina host.
@@ -186,6 +179,9 @@ go run ./src/go
 go run ./src/go philosophers
 go test -race ./...
 ```
+### Vídeo do código rodando
+
+https://github.com/user-attachments/assets/3413f0b5-4e4c-4d8e-919d-0c036f29a1b0
 
 ### Referências
 
